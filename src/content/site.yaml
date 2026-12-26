@@ -1,85 +1,25 @@
 # All site copy and links. Edit here; no code changes needed.
-# Values marked PLACEHOLDER are not approved yet and must be replaced before launch.
 
 name: Shirish Veerabattini
-shortName: Shirish
-role: Engineering Manager and Staff Engineer
+role: Engineering manager and staff engineer
+location: North Texas
 url: https://shirishve.com
 
-# PLACEHOLDER: one sentence under the name.
-tagline: 'PLACEHOLDER: Databases, distributed systems, and the occasional proof.'
-
-# PLACEHOLDER: the About section, written as a proposition and its proof.
-# The first line is set large. The rest follow the word "Proof."
-bio:
-  - 'PLACEHOLDER: Find the invariant. The rest is arithmetic.'
-  - 'PLACEHOLDER: By construction: data structures, query planners, and systems that stay correct when a worker dies halfway.'
-
-# What the About section prints as a query result. Topic, then why.
-loves:
-  - topic: databases
-    why: 'B-trees, MVCC, a plan that picks the right index'
-  - topic: distributed systems
-    why: 'queues, leases, backpressure, idempotent retries'
-  - topic: algorithms
-    why: 'anything that comes with a proof'
-  - topic: maths
-    why: 'a problem with a number at the end'
-
-location: North Texas
+about: >-
+  I lead the engineering team behind a portfolio accounting platform for crypto and traditional
+  assets. Most of my work is on databases, job queues and reconciliation.
 
 github: shrshk
-
-# One line per profile. Any platform with a Simple Icons slug gets its icon;
-# the rest get a plain lettered seal.
-socials:
-  - platform: github
-    url: https://github.com/shrshk
-  - platform: linkedin
-    url: https://www.linkedin.com/in/shirish-veerabattini-91a506107/
-  - platform: x
-    url: https://twitter.com/shirish101k
-  - platform: medium
-    url: https://medium.com/@shirish101k
-  - platform: youtube
-    url: https://www.youtube.com/channel/UCI_vCc-18benG-PC68iyWrw
-
-# The address shown in the Contact letter. Empty hides it.
 email: shirish101k@gmail.com
 
-resume:
-  enabled: false # PLACEHOLDER: yes or no
-  path: /resume.pdf
-
-analytics: none # PLACEHOLDER: none, or a privacy-friendly option
-
-work:
-  # PLACEHOLDER: not approved yet. No employer, product or client is named, and no team size.
-  summary: 'PLACEHOLDER: I lead the engineering team behind a portfolio accounting platform for crypto and traditional assets. Most of what I solve there is scheduling: what runs next, on which worker, and what happens when that worker dies.'
-  # Scheduling problems, each with the answer I used.
-  problems:
-    - problem: 'Reshape a very large table while it takes writes.'
-      answer: 'Write to both shapes. Backfill the oldest year first. Make every write an idempotent upsert. Move the reads last.'
-    - problem: 'Keep one long backfill from starving everything else.'
-      answer: 'Give it a queue of its own. Scale the workers on backlog per pod, not on queue length.'
-    - problem: 'Stop two workers doing the same job.'
-      answer: 'A lock that does not block. The second request records itself and leaves; the first one picks it up.'
-    - problem: 'Survive a worker that dies halfway.'
-      answer: 'Heartbeat leases and resumable chunks. The next worker starts from the last checkpoint.'
-  # Questions, not figures. No numbers from work are published.
-  questions:
-    - 'What runs next?'
-    - 'Who holds the lock when the holder is dead?'
-    - 'Is it finished, or did it only stop?'
-    - 'Can it run twice and still be right?'
-    - 'What does it cost to be exactly correct?'
-    - 'Does it still work at a thousand times the size?'
-  focus:
-    - Distributed systems
-    - PostgreSQL internals
-    - Queues and autoscaled workers
-    - Ledgers, tax lots, cost basis
-    - Reconciliation
-    - On-chain and exchange data
-    - LLM tools over MCP
-  explainNote: 'Seq Scan on consulting, Index Scan on fintech'
+links:
+  - label: GitHub
+    url: https://github.com/shrshk
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/shirish-veerabattini-91a506107/
+  - label: X
+    url: https://twitter.com/shirish101k
+  - label: Medium
+    url: https://medium.com/@shirish101k
+  - label: YouTube
+    url: https://www.youtube.com/channel/UCI_vCc-18benG-PC68iyWrw

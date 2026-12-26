@@ -7,17 +7,15 @@ Very little, on purpose.
 - The site is static files on GitHub Pages. There is no server of mine, no database, no login, no
   form, no cookie and no browser storage.
 - Nothing is hosted at home. No request to shirishve.com reaches a machine I own.
-- The pages load only their own files: one small script, one stylesheet and two fonts. A
-  Content-Security-Policy in every page allows nothing else, and no inline script.
+- The pages load only their own stylesheet and images, and no script. A Content-Security-Policy in
+  every page allows nothing else.
 - No analytics and no third-party request at run time.
 
 ## Build and deploy
 
-- GitHub data is fetched when the site is built, not in the browser. It is public data only: the
-  listed public repos and the contribution calendar as the public profile shows it.
 - The deploy workflow has no secrets. Its build job gets a read-only token; only the deploy job can
   publish to Pages. Actions are pinned to commit hashes.
-- Pull requests build offline from cached data and get no token.
+- Pull requests build without a token. The build makes no network request.
 - `npm ci --ignore-scripts`: dependency install scripts do not run in CI.
 - Dependabot watches npm packages and Actions.
 

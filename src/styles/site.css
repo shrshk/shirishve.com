@@ -1,0 +1,73 @@
+/* Colours mirror src/lib/palette.ts. */
+:root {
+  --bg: #fbfaf8;
+  --tile: #ece8e0; /* behind the portrait, in both themes */
+  --ink: #1c1b1a;
+  --soft: #66625c;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514;
+    --ink: #efece7;
+    --soft: #a39e96;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.6 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 12vh, 7rem) 1.5rem 4rem;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+h1 {
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+h2 {
+  margin: 3rem 0 1rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-color: currentcolor;
+}
+:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.soft {
+  color: var(--soft);
+}
