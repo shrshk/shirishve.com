@@ -1,24 +1,17 @@
 /* Colours mirror src/lib/palette.ts. */
 :root {
-  --bg: #fbfaf8;
-  --tile: #ece8e0; /* behind the portrait, in both themes */
-  --ink: #1c1b1a;
-  --soft: #66625c;
-  color-scheme: light dark;
+  --bg: #161514;
+  --ink: #efece7;
+  --soft: #a39e96;
+  --accent: #e8833a;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161514;
-    --ink: #efece7;
-    --soft: #a39e96;
-  }
-}
-
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font:
@@ -70,4 +63,10 @@ a:hover {
 }
 .soft {
   color: var(--soft);
+}
+@media (min-width: 52rem) {
+  main {
+    max-width: 52rem;
+    padding-top: 22vh;
+  }
 }

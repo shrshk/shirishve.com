@@ -1,65 +1,232 @@
 ---
 import Page from '../layouts/Page.astro';
 import { projects, site } from '../lib/content';
+
+// On a wide screen the sections are a console-style menu: one radio button per section, so the
+// arrow keys, clicks and screen readers work with no script. On a phone they are one page.
+const sections = [
+  { id: 'me', label: 'Me' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'videos', label: 'Videos' },
+  { id: 'contact', label: 'Contact' },
+];
 ---
 
 <Page>
-  <header>
-    <picture>
-      <source srcset="/avatar.webp" media="(prefers-reduced-motion: reduce)" />
-      <img src="/avatar-hello.webp" width="176" height="176" alt="A 3D portrait of Shirish" />
-    </picture>
-    <h1>{site.name}</h1>
-    <p class="soft">
-      {site.role}, {site.location}
-    </p>
-  </header>
+  <div class="console">
+    <fieldset>
+      <legend>Sections</legend>
+      <div class="row">
+        {sections.map((s, i) => (
+          <label>
+            <input type="radio" name="section" value={s.id} checked={i === 0} autofocus={i === 0} />
+            <img src={`/icons/${s.id}.webp`} width="96" height="96" alt="" />
+            <span>{s.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
 
-  <p>{site.about}</p>
+    <section class="me">
+      <img class="photo" src="/portrait.webp" width="96" height="96" alt="A 3D style portrait of Shirish" />
+      <div>
+        <h1>{site.name}</h1>
+        <p class="soft">
+          {site.role}, {site.location}
+        </p>
+        <p class="about">{site.about}</p>
+      </div>
+    </section>
 
-  <h2>Projects</h2>
-  <ul class="projects">
-    {projects.map((p) => (
-      <li>
-        <a href={p.url ?? `https://github.com/${site.github}/${p.repo}`}>{p.title}</a>
-        <p class="soft">{p.blurb}</p>
-      </li>
-    ))}
-  </ul>
+    <section class="projects">
+      <h2>Projects</h2>
+      <ul>
+        {projects.map((p) => (
+          <li>
+            <img src={`/icons/${p.icon}.webp`} width="72" height="72" alt="" />
+            <div>
+              <a href={p.url ?? `https://github.com/${site.github}/${p.repo}`}>{p.title}</a>
+              <p class="soft">{p.blurb}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  <h2>Contact</h2>
-  <p>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-  </p>
-  <ul class="links">
-    {site.links.map((l) => (
-      <li>
-        <a href={l.url} rel="me noopener">
-          {l.label}
+    <section class="videos">
+      <h2>Videos</h2>
+      <p>
+        <a href={site.youtube} rel="me noopener">
+          My YouTube channel
         </a>
-      </li>
-    ))}
-  </ul>
+      </p>
+    </section>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        {site.links.map((l) => (
+          <li>
+            <a href={l.url} rel="me noopener">
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Page>
 
 <style>
-  header {
-    margin-bottom: 1.75rem;
+  fieldset {
+    display: none;
   }
-  img {
-    display: block;
-    margin-bottom: 1.5rem;
-    border-radius: 50%;
-    background: var(--tile);
-  }
-  .projects {
+  .me {
     display: grid;
-    gap: 1.125rem;
+    gap: 1.25rem;
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem 1.25rem;
-    margin-top: 0.5rem;
+  .photo {
+    border-radius: 14px;
+  }
+  .about {
+    margin-top: 1rem;
+  }
+  .projects ul {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .projects li {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .contact ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 52rem) {
+    .console {
+      --step: 9.5rem;
+      --i: 0;
+    }
+    .console:has([value='projects']:checked) {
+      --i: 1;
+    }
+    .console:has([value='videos']:checked) {
+      --i: 2;
+    }
+    .console:has([value='contact']:checked) {
+      --i: 3;
+    }
+
+    fieldset {
+      display: block;
+      margin: 0 0 2.5rem;
+      padding: 0;
+      border: 0;
+    }
+    legend,
+    h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .row {
+      display: flex;
+      transform: translateX(calc(var(--i) * var(--step) * -1));
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    label {
+      position: relative;
+      display: grid;
+      flex: 0 0 var(--step);
+      justify-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    label img {
+      opacity: 0.35;
+      transform: scale(0.78);
+      transition:
+        opacity 0.35s,
+        transform 0.35s;
+    }
+    label span {
+      padding-bottom: 0.25rem;
+      color: var(--soft);
+      border-bottom: 2px solid transparent;
+    }
+    label:hover img {
+      opacity: 0.7;
+    }
+    label:has(:checked) img {
+      opacity: 1;
+      transform: none;
+    }
+    label:has(:checked) span {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+    label:has(:focus-visible) {
+      outline: 2px solid var(--soft);
+      outline-offset: 4px;
+      border-radius: 14px;
+    }
+
+    .console > section {
+      display: none;
+    }
+    .console:has([value='me']:checked) .me,
+    .console:has([value='projects']:checked) .projects,
+    .console:has([value='videos']:checked) .videos,
+    .console:has([value='contact']:checked) .contact {
+      display: block;
+      animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .console:has([value='me']:checked) .me {
+      display: grid;
+    }
+    /* Pictures sit under the chosen icon; text starts one step to the right. */
+    .me,
+    .projects li {
+      grid-template-columns: var(--step) 1fr;
+      gap: 0 1rem;
+    }
+    .me > img,
+    .projects li > img {
+      justify-self: center;
+    }
+    .videos,
+    .contact {
+      padding-left: calc(var(--step) + 1rem);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row,
+    label img {
+      transition: none;
+    }
+    section {
+      animation: none !important;
+    }
   }
 </style>

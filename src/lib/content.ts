@@ -18,6 +18,7 @@ export const site = load(
     about: z.string(),
     github: z.string(),
     email: z.string(),
+    youtube: z.url(),
     links: z.array(z.object({ label: z.string(), url: z.url() })),
   }),
 );
@@ -26,7 +27,13 @@ export const projects = load(
   'projects.yaml',
   z.object({
     projects: z.array(
-      z.object({ repo: z.string(), title: z.string(), blurb: z.string(), url: z.url().optional() }),
+      z.object({
+        repo: z.string(),
+        title: z.string(),
+        icon: z.string(),
+        blurb: z.string(),
+        url: z.url().optional(),
+      }),
     ),
   }),
 ).projects;

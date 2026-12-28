@@ -5,9 +5,11 @@ My website: who I am, what I work on, and how to reach me. Live at https://shiri
 It is one static page built with Astro. There is no script, no tracker and no third-party request.
 
 - **Copy** is in `src/content/*.yaml`.
-- **Colours** are in `src/lib/palette.ts`, light and dark. The build fails under WCAG AA contrast.
-- **The portrait** is modelled, rigged and rendered by `scripts/avatar.py` in Blender.
-  `scripts/avatar-images.py` turns the renders into the files in `public/`.
+- **Colours** are in `src/lib/palette.ts`, one dark theme. The build fails under WCAG AA contrast.
+- **The menu** is a group of radio buttons, so the arrow keys work without a script. On a phone the
+  sections are one page.
+- **The icons** are modelled and rendered by `scripts/icons.py` in Blender. `scripts/images.py` turns
+  the renders and the portrait into the files in `public/`.
 
 ## Run it
 
@@ -19,12 +21,11 @@ npm run dev       # http://localhost:4321
 npm run verify    # format, types, contrast, build
 ```
 
-To render the portrait again:
+To make the images again (icon names: me, projects, videos, contact, dice, tv, dial):
 
 ```
-blender -b --factory-startup -P scripts/avatar.py -- <folder> still 800 48
-blender -b --factory-startup -P scripts/avatar.py -- <folder> anim 480 32
-python3 scripts/avatar-images.py <folder>
+blender -b -P scripts/icons.py -- <icon name> <folder>
+python3 scripts/images.py <portrait.png> <folder>
 ```
 
 ## Deploy

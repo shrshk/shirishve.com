@@ -1,16 +1,14 @@
 // Source of truth for colour. src/styles/site.css mirrors these values.
 // Run `npm run check:contrast` after any change here.
 
-export const light = { bg: '#FBFAF8', ink: '#1C1B1A', soft: '#66625C' } as const;
-export const dark = { bg: '#161514', ink: '#EFECE7', soft: '#A39E96' } as const;
+export const colors = { bg: '#161514', ink: '#EFECE7', soft: '#A39E96', accent: '#E8833A' } as const;
 
 const AA = 4.5;
 
 const pairs = [
-  { role: 'Text, light', fg: light.ink, bg: light.bg },
-  { role: 'Soft text, light', fg: light.soft, bg: light.bg },
-  { role: 'Text, dark', fg: dark.ink, bg: dark.bg },
-  { role: 'Soft text, dark', fg: dark.soft, bg: dark.bg },
+  { role: 'Text', fg: colors.ink, bg: colors.bg },
+  { role: 'Soft text', fg: colors.soft, bg: colors.bg },
+  { role: 'Accent', fg: colors.accent, bg: colors.bg },
 ];
 
 function luminance(hex: string): number {
