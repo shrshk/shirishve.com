@@ -7,7 +7,8 @@ url: https://shirishvee.com
 
 about: >-
   I lead the engineering team behind a portfolio accounting platform for crypto and traditional
-  assets. Most of my work is on databases, job queues and reconciliation.
+  assets. Most of my work is on distributed systems: job queues, concurrency control, idempotent
+  data pipelines and Postgres performance.
 
 github: shrshk
 email: shirish101k@gmail.com
