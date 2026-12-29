@@ -3,9 +3,9 @@
 
 projects:
   - repo: doodle-games
-    title: Doodle Snakes & Ladders
+    title: Doodle Games
     icon: dice
-    blurb: A board game drawn in crayon, for one device or online.
+    blurb: Board games drawn in crayon, for one device or online.
     url: https://games.shirishve.com
   - repo: mimir-tv
     title: mimir-tv
