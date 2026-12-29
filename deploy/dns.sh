@@ -1,8 +1,8 @@
 #!/bin/sh
-# Points shirishve.com and www.shirishve.com at GitHub Pages. Safe to run again: a record that
+# Points shirishvee.com and www.shirishvee.com at GitHub Pages. Safe to run again: a record that
 # already exists is left alone.
 #
-# Needs a Cloudflare API token with Zone DNS: Edit on shirishve.com, read from 1Password the same
+# Needs a Cloudflare API token with Zone DNS: Edit on shirishvee.com, read from 1Password the same
 # way as doodle-games deploy/air/cloudflare-tunnel.sh. The token is never printed or written to disk.
 # Run it on the machine that has the 1Password helper:
 #
@@ -15,7 +15,7 @@ if [ -f "$ENVF" ]; then . "$ENVF"; fi
 OP_VAULT=${OP_VAULT:-Home}
 OPH=${OPH:-$HOME/apps/living-room-tv/storage/op-home}
 CF_TOKEN_ITEM=${CF_TOKEN_ITEM:-cloudflare-api-token}
-ZONE=shirishve.com
+ZONE=shirishvee.com
 PAGES_HOST=shrshk.github.io
 B=https://api.cloudflare.com/client/v4
 

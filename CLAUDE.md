@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal website for shirishve.com: one simple static page. Astro 7, TypeScript, plain CSS, no client script.
+Personal website for shirishvee.com: one simple static page. Astro 7, TypeScript, plain CSS, no client script.
 
 - Copy lives in `src/content/*.yaml`, validated by `src/lib/content.ts`.
 - `npm run verify` runs format, types, contrast and a build. Run it before every commit.

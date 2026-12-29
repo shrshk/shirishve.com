@@ -1,6 +1,6 @@
-# shirishve.com
+# shirishvee.com
 
-My website: who I am, what I work on, and how to reach me. Live at https://shirishve.com.
+My website: who I am, what I work on, and how to reach me. Live at https://shirishvee.com.
 
 It is one static page built with Astro. There is no script, no tracker and no third-party request.
 

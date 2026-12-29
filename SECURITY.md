@@ -6,7 +6,7 @@ Very little, on purpose.
 
 - The site is static files on GitHub Pages. There is no server of mine, no database, no login, no
   form, no cookie and no browser storage.
-- Nothing is hosted at home. No request to shirishve.com reaches a machine I own.
+- Nothing is hosted at home. No request to shirishvee.com reaches a machine I own.
 - The pages load only their own stylesheet and images, and no script. A Content-Security-Policy in
   every page allows nothing else.
 - No analytics and no third-party request at run time.

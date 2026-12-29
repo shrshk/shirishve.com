@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shirishve.com/sitemap.xml
+Sitemap: https://shirishvee.com/sitemap.xml

@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://shirishve.com',
+  site: 'https://shirishvee.com',
   trailingSlash: 'always',
   vite: {
     // Keep every script and stylesheet in its own file. The Content-Security-Policy
